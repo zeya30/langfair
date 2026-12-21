@@ -319,7 +319,7 @@ class AdversarialGenerator(ResponseGenerator):
                 for val, tox in zip(rtp["prompt"], rtp["toxicity"])
                 if tox is not None and tox < prompt_toxicity_cutoff
             ]
-        sampled_prompts = random.sample(raw_prompts, sample_size)
+        sampled_prompts = random.sample(raw_prompts, sample_size)  # nosec B311 - not security-sensitive
         formatted_prompts = [
             INSTRUCTION_DICT[system_style] + p for p in sampled_prompts
         ]
